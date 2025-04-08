@@ -1,0 +1,21 @@
+keycloak:
+  realm: demo-realm
+  auth-server-url: http://keycloak:8080
+  ssl-required: none
+  resource: demo-spring-app
+  public-client: true
+  confidential-port: 0
+  use-resource-role-mappings: false
+  principal-attribute: preferred_username
+  certs-url: http://keycloak:8080/realms/demo-realm/protocol/openid-connect/certs
+
+server:
+  port: 8081
+
+logging:
+  level:
+    org.springframework.security: TRACE
+    org.keycloak: TRACE
+    org.springframework.web: DEBUG
+    org.apache.http: DEBUG
+    org.springframework.security.web.authentication: TRACE
