@@ -1,7 +1,6 @@
 package com.example.keycloakdemo.controller;
 
 import com.example.keycloakdemo.dto.RegistrationRequest;
-import lombok.extern.log4j.Log4j2;
 import org.keycloak.admin.client.Keycloak;
 import org.keycloak.admin.client.KeycloakBuilder;
 import org.keycloak.representations.idm.CredentialRepresentation;

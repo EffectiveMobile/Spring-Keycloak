@@ -11,11 +11,3 @@ keycloak:
 
 server:
   port: 8081
-
-logging:
-  level:
-    org.springframework.security: TRACE
-    org.keycloak: TRACE
-    org.springframework.web: DEBUG
-    org.apache.http: DEBUG
-    org.springframework.security.web.authentication: TRACE
