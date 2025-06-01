@@ -1,16 +1,20 @@
 version: '3.8'
-
 services:
   keycloak:
-    image: keycloak/keycloak:21.1.0
+    image: keycloak/keycloak:latest
     container_name: keycloak
+    volumes:
+      - ./keycloak/providers:/opt/keycloak/providers
+      - ./keycloak/logs:/opt/keycloak/logs
     environment:
       - KEYCLOAK_ADMIN=admin
       - KEYCLOAK_ADMIN_PASSWORD=admin
+      - QUARKUS_LOG_FILE_ENABLED="true"
+      - QUARKUS_LOG_FILE_PATH=/opt/keycloak/logs/spi.log
+      - QUARKUS_LOG_FILE_LEVEL=INFO
     command: start-dev
     ports:
       - "8080:8080"
-
   spring-app:
     build: .
     container_name: spring-keycloak-demo
